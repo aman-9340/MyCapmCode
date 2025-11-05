@@ -1,0 +1,29 @@
+{
+  "name": "NASACAPM",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/resilience": "^4.1.2",
+    "@sap/cds": "^9",
+    "axios": "^1.12.2",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "NasaService": {
+        "kind": "rest",
+        "credentials": {
+          "destination": "Nasa_Api",
+          "path": "https://api.nasa.gov"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+using GvrService as service from '../../srv/gvr-service';

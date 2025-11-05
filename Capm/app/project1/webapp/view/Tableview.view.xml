@@ -1,0 +1,40 @@
+<mvc:View controllerName="project1.controller.Tableview"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+  
+        <content>
+            <Table
+                id="todoTable"
+                fixedLayout="true"
+                items="{
+                    path: '/getToDos'
+                }"
+                >
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="ToDos" />
+                        <ToolbarSpacer />
+                        <Button text="Refresh" press=".onRefresh" />
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column><Text text="ID" /></Column>
+                    <Column><Text text="Title" /></Column>
+                    <Column><Text text="Completed" /></Column>
+                    <Column><Text text="User Name" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{userId}" />
+                            <Text text="{title}" />
+                            <Text text="{= ${completed} ? 'Yes' : 'No' }" />
+                             <Link text="{user/firstName} {user/lastName}" press=".onUserLinkPress" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

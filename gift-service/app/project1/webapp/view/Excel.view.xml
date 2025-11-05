@@ -1,0 +1,136 @@
+<mvc:View
+    controllerName="project1.controller.Excel"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified">
+
+    <Shell id="shell">
+        <App>
+            <pages>
+                <Page id="page" title="Upload GVR Header Excel">
+                    <customHeader>
+                        <Bar>
+                            <contentMiddle>
+                                <Label text="Upload GVR Header Data from Excel" />
+                            </contentMiddle>
+
+                            <contentRight>
+                                <Button
+                                    id="btnDownloadFailed"
+                                    text="Download Failed Records"
+                                    icon="sap-icon://download"
+                                    press=".onDownloadFailed"
+                                    type="Transparent"
+                                    visible="{localModel>/hasFailedRecords}"
+                                    class="sapUiTinyMarginEnd" />
+                                <u:FileUploader
+                                    id="FileUploaderId"
+                                    sameFilenameAllowed="true"
+                                    iconOnly="false"
+                                    buttonOnly="true"
+                                    fileType="XLSX,xlsx"
+                                    icon="sap-icon://upload"
+                                    iconFirst="true"
+                                    style="Emphasized"
+                                    change="onUpload" />
+                            </contentRight>
+                        </Bar>
+                    </customHeader>
+
+                   
+                    <content>
+                        
+                        <ScrollContainer
+                            horizontal="true"
+                            vertical="true"
+                            height="auto"
+                            width="auto"
+                            focusable="true">
+
+                            <Table
+                                id="excelTable"
+                                items="{localModel>/items}"
+                                inset="false"
+                                width="2000px"
+                                growing="true"
+                                growingScrollToLoad="true"
+                                sticky="ColumnHeaders">
+
+                                <!-- 🔹 Table Columns -->
+                                <columns>
+                                    <Column><Label text="ZGVR_NO" wrapping="true" /></Column>
+                                    <Column><Label text="MANDT" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_TYP" wrapping="true"/></Column>
+                                    <Column><Label text="WERKS" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CRTD_BY" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CRTD_DAT" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CRTD_TIM" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CUST_TYP" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_EMPLY_ID_NAM" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CUST_MOBL_NO" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_TOTL_GIFT_VALU" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CSE_USR_NAM" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_MBLNR" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_MJAHR"  wrapping="true" /></Column>
+                                    <Column><Label text="ZGVR_BUDAT" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CI_MBLNR" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CI_MJAHR" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CI_BUDAT" wrapping="true" /></Column>
+                                    <Column><Label text="ZGVR_CUST_OTP" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CMT" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_CAMPAIGN" wrapping="true"/></Column>
+                                    <Column><Label text="WAERS" wrapping="true"/></Column>
+                                    <Column><Label text="ZGVR_NO_RT" wrapping="true"/></Column>
+
+                                    
+                                    <Column><Label text="Upload Status" wrapping="true"/></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{localModel>ZGVR_NO}" />
+                                            <Text text="{localModel>MANDT}" />
+                                            <Text text="{localModel>ZGVR_TYP}" />
+                                            <Text text="{localModel>WERKS}" />
+                                            <Text text="{localModel>ZGVR_CRTD_BY}" />
+                                            <Text text="{localModel>ZGVR_CRTD_DAT}" />
+                                            <Text text="{localModel>ZGVR_CRTD_TIM}" />
+                                            <Text text="{localModel>ZGVR_CUST_TYP}" />
+                                            <Text text="{localModel>ZGVR_EMPLY_ID_NAM}" />
+                                            <Text text="{localModel>ZGVR_CUST_MOBL_NO}" />
+                                            <Text text="{localModel>ZGVR_TOTL_GIFT_VALU}" />
+                                            <Text text="{localModel>ZGVR_CSE_USR_NAM}" />
+                                            <Text text="{localModel>ZGVR_MBLNR}" />
+                                            <Text text="{localModel>ZGVR_MJAHR}" />
+                                            <Text text="{localModel>ZGVR_BUDAT}" />
+                                            <Text text="{localModel>ZGVR_CI_MBLNR}" />
+                                            <Text text="{localModel>ZGVR_CI_MJAHR}" />
+                                            <Text text="{localModel>ZGVR_CI_BUDAT}" />
+                                            <Text text="{localModel>ZGVR_CUST_OTP}" />
+                                            <Text text="{localModel>ZGVR_CMT}" />
+                                            <Text text="{localModel>ZGVR_CAMPAIGN}" />
+                                            <Text text="{localModel>WAERS}" />
+                                            <Text text="{localModel>ZGVR_NO_RT}" />
+                                              <ObjectStatus
+                                                text="{
+                                                    parts: [
+                                                        { path: 'localModel>UploadStatus' },
+                                                        { path: 'localModel>ErrorReason' }
+                                                    ],
+                                                    formatter: '.formatStatusText'
+                                                }"
+                                                state="{
+                                                    = ${localModel>UploadStatus} === 'Successful' ? 'Success' :
+                                                      ${localModel>UploadStatus} === 'Failed' ? 'Error' : 'None'
+                                                }" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </ScrollContainer>
+                    </content>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>
